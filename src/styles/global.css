@@ -1,0 +1,233 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/montserrat';
+@import '@fontsource-variable/geist';
+
+/*
+ * Identidade Pilar Campos (id-visual/paleta): sálvia #6e8f73, bronze #947b4e, grafite #333331.
+ * Regra de forma: botões e campos 8px (--radius), cartões e painéis 12px (rounded-xl).
+ * Só tema claro (PRD secção 8: modo escuro fora da v1).
+ */
+:root {
+  --radius: 0.5rem;
+
+  /* Superfícies */
+  --background: #f3f5f2;
+  --foreground: #232825;
+  --card: #ffffff;
+  --card-foreground: #232825;
+  --popover: #ffffff;
+  --popover-foreground: #232825;
+  --muted: #eef1ec;
+  --muted-foreground: #5f6862;
+  --accent: #eaf0e9;
+  --accent-foreground: #2b3a2e;
+  --border: #dfe4dd;
+  --input: #d3d9d1;
+  --ring: #6e8f73;
+
+  /* Marca */
+  --primary: #4d6b53;
+  --primary-hover: #42604a;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1ec;
+  --secondary-foreground: #2b332d;
+  --sage-50: #f2f6f1;
+  --sage-100: #e3ece3;
+  --sage-200: #c9d9ca;
+  --sage-500: #6e8f73;
+  --sage-700: #4d6b53;
+  --bronze-50: #f8f4ec;
+  --bronze-100: #efe6d4;
+  --bronze-300: #cdb68a;
+  --bronze-500: #947b4e;
+  --bronze-700: #6f5a35;
+  --graphite: #2c302d;
+  --graphite-2: #353a36;
+
+  /* Menu lateral */
+  --sidebar: #2c302d;
+  --sidebar-foreground: #e4e8e3;
+  --sidebar-muted: #a3aca5;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-active: rgba(255, 255, 255, 0.08);
+
+  /* Estados (PRD 2.9): sempre as mesmas cores em toda a plataforma */
+  --ok: #2c7a4b;
+  --ok-bg: #e4f2e8;
+  --ok-border: #b9dcc5;
+  --warn: #866300;
+  --warn-bg: #fbf2cf;
+  --warn-border: #ecd88b;
+  --est: #b04f0f;
+  --est-bg: #fde8d8;
+  --est-border: #f5c39f;
+  --danger: #b3261e;
+  --danger-bg: #fcebea;
+  --danger-border: #f2bdb8;
+  --neutral: #59615b;
+  --neutral-bg: #eceeea;
+  --neutral-border: #d6dad4;
+
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+
+  --chart-1: #6e8f73;
+  --chart-2: #947b4e;
+
+  --shadow-color: 120 18% 20%;
+}
+
+@theme inline {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: 0.75rem;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-sage-50: var(--sage-50);
+  --color-sage-100: var(--sage-100);
+  --color-sage-200: var(--sage-200);
+  --color-sage-500: var(--sage-500);
+  --color-sage-700: var(--sage-700);
+  --color-bronze-50: var(--bronze-50);
+  --color-bronze-100: var(--bronze-100);
+  --color-bronze-300: var(--bronze-300);
+  --color-bronze-500: var(--bronze-500);
+  --color-bronze-700: var(--bronze-700);
+  --color-graphite: var(--graphite);
+  --color-graphite-2: var(--graphite-2);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-active: var(--sidebar-active);
+
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-border: var(--ok-border);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-border: var(--warn-border);
+  --color-est: var(--est);
+  --color-est-bg: var(--est-bg);
+  --color-est-border: var(--est-border);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-border: var(--danger-border);
+  --color-neutral: var(--neutral);
+  --color-neutral-bg: var(--neutral-bg);
+  --color-neutral-border: var(--neutral-border);
+
+  --shadow-soft: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 1px 1px hsl(var(--shadow-color) / 0.04);
+  --shadow-card: 0 1px 2px hsl(var(--shadow-color) / 0.05), 0 4px 12px -4px hsl(var(--shadow-color) / 0.08);
+  --shadow-pop: 0 4px 10px -2px hsl(var(--shadow-color) / 0.1), 0 16px 40px -12px hsl(var(--shadow-color) / 0.22);
+
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-stripes: stripes 1s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes stripes {
+  from { background-position: 0 0; }
+  to { background-position: 24px 0; }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/40;
+  }
+  html {
+    /* Reserva a barra de rolagem: a página não desliza para o lado quando uma lista encolhe. */
+    scrollbar-gutter: stable;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: 'ss01' on, 'cv11' on;
+    min-width: 1000px;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    background: var(--sage-200);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #c5ccc4 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Impressão da proposta (PRD 2.10): A4, sem menu nem botões */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+  html, body {
+    background: #fff !important;
+    min-width: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-root {
+    box-shadow: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+}

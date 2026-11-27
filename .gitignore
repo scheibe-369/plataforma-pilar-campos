@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.*
+*.local
+.wrangler
+id-visual/*.db
+.playwright-mcp
+.claude/
+Thumbs.db
+*.db

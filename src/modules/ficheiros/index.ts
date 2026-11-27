@@ -1,0 +1,5 @@
+export { useFicheiros, useFolhasDoProjeto, enviarFicheiro, descarregarFicheiro, EXTENSOES, TAMANHO_MAX, aceitarDe, extensao } from './api'
+export type { ProgressoEnvio } from './api'
+export { MiniaturaPdf } from './components/MiniaturaPdf'
+export { IconeFicheiro } from './components/IconeFicheiro'
+export { VisualizadorFicheiro, EtiquetaFolha } from './components/VisualizadorFicheiro'
